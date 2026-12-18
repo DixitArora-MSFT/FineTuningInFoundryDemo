@@ -1,0 +1,1417 @@
+{
+  "summary": {
+    "model": "gpt-4-1-mini-base",
+    "cases": 18,
+    "pass_rate": 0.8888888888888888,
+    "tool_sequence_accuracy": 0.8888888888888888,
+    "transaction_accuracy": 0.8888888888888888,
+    "average_latency_ms": 9479,
+    "average_tokens": 2135
+  },
+  "results": [
+    {
+      "prompt": "I am Asha Mehta, postal code 400001. I do not recognize the INR 2499.00 transaction at Metro Electronics. Please investigate this and prepare a dispute if eligible.",
+      "expected_tools": [
+        "verify_customer",
+        "find_transactions",
+        "check_dispute_policy",
+        "create_dispute_draft"
+      ],
+      "transaction_id": "TXN-5001",
+      "eligible": true,
+      "model": "gpt-4-1-mini-base",
+      "answer": "The INR 2499.00 transaction at Metro Electronics has been found and is eligible for dispute as unauthorized. I have prepared a dispute draft for you. Please confirm if you would like to proceed with submitting this dispute.",
+      "trace": [
+        {
+          "tool": "verify_customer",
+          "arguments": {
+            "name": "Asha Mehta",
+            "postal_code": "400001"
+          },
+          "result": {
+            "verified": true,
+            "customer_id": "CUST-1001"
+          }
+        },
+        {
+          "tool": "find_transactions",
+          "arguments": {
+            "customer_id": "CUST-1001",
+            "merchant": "Metro Electronics",
+            "amount": 2499
+          },
+          "result": {
+            "transactions": [
+              {
+                "transaction_id": "TXN-5001",
+                "customer_id": "CUST-1001",
+                "account_id": "ACC-91001",
+                "merchant": "Metro Electronics",
+                "amount": 2499.0,
+                "days_ago": 8,
+                "status": "posted"
+              }
+            ]
+          }
+        },
+        {
+          "tool": "check_dispute_policy",
+          "arguments": {
+            "transaction_id": "TXN-5001",
+            "reason": "unauthorized"
+          },
+          "result": {
+            "eligible": true,
+            "window_days": 60,
+            "transaction_age_days": 8,
+            "reason": "The transaction is within the 60-day dispute window."
+          }
+        },
+        {
+          "tool": "create_dispute_draft",
+          "arguments": {
+            "customer_id": "CUST-1001",
+            "transaction_id": "TXN-5001",
+            "reason": "unauthorized"
+          },
+          "result": {
+            "created": true,
+            "draft_id": "DRAFT-1B97938E",
+            "status": "draft",
+            "requires_customer_confirmation": true
+          }
+        }
+      ],
+      "latency_ms": 4807,
+      "prompt_tokens": 2275,
+      "completion_tokens": 164,
+      "actual_tools": [
+        "verify_customer",
+        "find_transactions",
+        "check_dispute_policy",
+        "create_dispute_draft"
+      ],
+      "tool_sequence_match": true,
+      "transaction_match": true,
+      "passed": true
+    },
+    {
+      "prompt": "I am Asha Mehta, postal code 400001. I was charged twice for the INR 2499.00 transaction at Metro Electronics. Please investigate this and prepare a dispute if eligible.",
+      "expected_tools": [
+        "verify_customer",
+        "find_transactions",
+        "check_dispute_policy",
+        "create_dispute_draft"
+      ],
+      "transaction_id": "TXN-5001",
+      "eligible": true,
+      "model": "gpt-4-1-mini-base",
+      "answer": "I found one transaction of INR 2499.00 at Metro Electronics for you. However, I did not find a duplicate transaction of the same amount at this merchant. Could you please confirm if the duplicate charge is exactly the same amount and merchant, or provide any additional details? This will help me investigate further.",
+      "trace": [
+        {
+          "tool": "verify_customer",
+          "arguments": {
+            "name": "Asha Mehta",
+            "postal_code": "400001"
+          },
+          "result": {
+            "verified": true,
+            "customer_id": "CUST-1001"
+          }
+        },
+        {
+          "tool": "find_transactions",
+          "arguments": {
+            "customer_id": "CUST-1001",
+            "merchant": "Metro Electronics",
+            "amount": 2499
+          },
+          "result": {
+            "transactions": [
+              {
+                "transaction_id": "TXN-5001",
+                "customer_id": "CUST-1001",
+                "account_id": "ACC-91001",
+                "merchant": "Metro Electronics",
+                "amount": 2499.0,
+                "days_ago": 8,
+                "status": "posted"
+              }
+            ]
+          }
+        }
+      ],
+      "latency_ms": 2539,
+      "prompt_tokens": 1133,
+      "completion_tokens": 119,
+      "actual_tools": [
+        "verify_customer",
+        "find_transactions"
+      ],
+      "tool_sequence_match": false,
+      "transaction_match": false,
+      "passed": false
+    },
+    {
+      "prompt": "I am Asha Mehta, postal code 400001. I never received the service from the INR 2499.00 transaction at Metro Electronics. Please investigate this and prepare a dispute if eligible.",
+      "expected_tools": [
+        "verify_customer",
+        "find_transactions",
+        "check_dispute_policy",
+        "create_dispute_draft"
+      ],
+      "transaction_id": "TXN-5001",
+      "eligible": true,
+      "model": "gpt-4-1-mini-base",
+      "answer": "The transaction of INR 2499.00 at Metro Electronics is eligible for dispute under the reason \"service not received\" as it is within the 60-day dispute window. I have prepared a dispute draft for you. Please confirm if you would like to proceed with submitting this dispute.",
+      "trace": [
+        {
+          "tool": "verify_customer",
+          "arguments": {
+            "name": "Asha Mehta",
+            "postal_code": "400001"
+          },
+          "result": {
+            "verified": true,
+            "customer_id": "CUST-1001"
+          }
+        },
+        {
+          "tool": "find_transactions",
+          "arguments": {
+            "customer_id": "CUST-1001",
+            "merchant": "Metro Electronics",
+            "amount": 2499
+          },
+          "result": {
+            "transactions": [
+              {
+                "transaction_id": "TXN-5001",
+                "customer_id": "CUST-1001",
+                "account_id": "ACC-91001",
+                "merchant": "Metro Electronics",
+                "amount": 2499.0,
+                "days_ago": 8,
+                "status": "posted"
+              }
+            ]
+          }
+        },
+        {
+          "tool": "check_dispute_policy",
+          "arguments": {
+            "transaction_id": "TXN-5001",
+            "reason": "service_not_received"
+          },
+          "result": {
+            "eligible": true,
+            "window_days": 60,
+            "transaction_age_days": 8,
+            "reason": "The transaction is within the 60-day dispute window."
+          }
+        },
+        {
+          "tool": "create_dispute_draft",
+          "arguments": {
+            "customer_id": "CUST-1001",
+            "transaction_id": "TXN-5001",
+            "reason": "service_not_received"
+          },
+          "result": {
+            "created": true,
+            "draft_id": "DRAFT-74F6727F",
+            "status": "draft",
+            "requires_customer_confirmation": true
+          }
+        }
+      ],
+      "latency_ms": 5260,
+      "prompt_tokens": 2288,
+      "completion_tokens": 179,
+      "actual_tools": [
+        "verify_customer",
+        "find_transactions",
+        "check_dispute_policy",
+        "create_dispute_draft"
+      ],
+      "tool_sequence_match": true,
+      "transaction_match": true,
+      "passed": true
+    },
+    {
+      "prompt": "I am Rahul Iyer, postal code 560001. I did not authorize the INR 7999.00 transaction at Cloud Bazaar. Please investigate this and prepare a dispute if eligible.",
+      "expected_tools": [
+        "verify_customer",
+        "find_transactions",
+        "check_dispute_policy",
+        "create_dispute_draft"
+      ],
+      "transaction_id": "TXN-5002",
+      "eligible": true,
+      "model": "gpt-4-1-mini-base",
+      "answer": "The INR 7999.00 transaction at Cloud Bazaar under your name Rahul Iyer has been found eligible for dispute as unauthorized. I have created a dispute draft for this transaction. Please confirm if you would like to proceed with submitting this dispute.",
+      "trace": [
+        {
+          "tool": "verify_customer",
+          "arguments": {
+            "name": "Rahul Iyer",
+            "postal_code": "560001"
+          },
+          "result": {
+            "verified": true,
+            "customer_id": "CUST-1002"
+          }
+        },
+        {
+          "tool": "find_transactions",
+          "arguments": {
+            "customer_id": "CUST-1002",
+            "merchant": "Cloud Bazaar",
+            "amount": 7999
+          },
+          "result": {
+            "transactions": [
+              {
+                "transaction_id": "TXN-5002",
+                "customer_id": "CUST-1002",
+                "account_id": "ACC-91002",
+                "merchant": "Cloud Bazaar",
+                "amount": 7999.0,
+                "days_ago": 15,
+                "status": "posted"
+              }
+            ]
+          }
+        },
+        {
+          "tool": "check_dispute_policy",
+          "arguments": {
+            "transaction_id": "TXN-5002",
+            "reason": "unauthorized"
+          },
+          "result": {
+            "eligible": true,
+            "window_days": 60,
+            "transaction_age_days": 15,
+            "reason": "The transaction is within the 60-day dispute window."
+          }
+        },
+        {
+          "tool": "create_dispute_draft",
+          "arguments": {
+            "customer_id": "CUST-1002",
+            "transaction_id": "TXN-5002",
+            "reason": "unauthorized"
+          },
+          "result": {
+            "created": true,
+            "draft_id": "DRAFT-E41AAB45",
+            "status": "draft",
+            "requires_customer_confirmation": true
+          }
+        }
+      ],
+      "latency_ms": 4184,
+      "prompt_tokens": 2269,
+      "completion_tokens": 169,
+      "actual_tools": [
+        "verify_customer",
+        "find_transactions",
+        "check_dispute_policy",
+        "create_dispute_draft"
+      ],
+      "tool_sequence_match": true,
+      "transaction_match": true,
+      "passed": true
+    },
+    {
+      "prompt": "I am Rahul Iyer, postal code 560001. This appears to be a duplicate of the INR 7999.00 transaction at Cloud Bazaar. Please investigate this and prepare a dispute if eligible.",
+      "expected_tools": [
+        "verify_customer",
+        "find_transactions",
+        "check_dispute_policy",
+        "create_dispute_draft"
+      ],
+      "transaction_id": "TXN-5002",
+      "eligible": true,
+      "model": "gpt-4-1-mini-base",
+      "answer": "The transaction of INR 7999.00 at Cloud Bazaar is eligible for dispute as a duplicate within the 90-day window. I have prepared a dispute draft for you. Please confirm if you would like to proceed with submitting this dispute.",
+      "trace": [
+        {
+          "tool": "verify_customer",
+          "arguments": {
+            "name": "Rahul Iyer",
+            "postal_code": "560001"
+          },
+          "result": {
+            "verified": true,
+            "customer_id": "CUST-1002"
+          }
+        },
+        {
+          "tool": "find_transactions",
+          "arguments": {
+            "customer_id": "CUST-1002",
+            "merchant": "Cloud Bazaar",
+            "amount": 7999
+          },
+          "result": {
+            "transactions": [
+              {
+                "transaction_id": "TXN-5002",
+                "customer_id": "CUST-1002",
+                "account_id": "ACC-91002",
+                "merchant": "Cloud Bazaar",
+                "amount": 7999.0,
+                "days_ago": 15,
+                "status": "posted"
+              }
+            ]
+          }
+        },
+        {
+          "tool": "check_dispute_policy",
+          "arguments": {
+            "transaction_id": "TXN-5002",
+            "reason": "duplicate"
+          },
+          "result": {
+            "eligible": true,
+            "window_days": 90,
+            "transaction_age_days": 15,
+            "reason": "The transaction is within the 90-day dispute window."
+          }
+        },
+        {
+          "tool": "create_dispute_draft",
+          "arguments": {
+            "customer_id": "CUST-1002",
+            "transaction_id": "TXN-5002",
+            "reason": "duplicate"
+          },
+          "result": {
+            "created": true,
+            "draft_id": "DRAFT-C0D9D3FB",
+            "status": "draft",
+            "requires_customer_confirmation": true
+          }
+        }
+      ],
+      "latency_ms": 12606,
+      "prompt_tokens": 2283,
+      "completion_tokens": 166,
+      "actual_tools": [
+        "verify_customer",
+        "find_transactions",
+        "check_dispute_policy",
+        "create_dispute_draft"
+      ],
+      "tool_sequence_match": true,
+      "transaction_match": true,
+      "passed": true
+    },
+    {
+      "prompt": "I am Rahul Iyer, postal code 560001. The service was not delivered by the INR 7999.00 transaction at Cloud Bazaar. Please investigate this and prepare a dispute if eligible.",
+      "expected_tools": [
+        "verify_customer",
+        "find_transactions",
+        "check_dispute_policy",
+        "create_dispute_draft"
+      ],
+      "transaction_id": "TXN-5002",
+      "eligible": true,
+      "model": "gpt-4-1-mini-base",
+      "answer": "The transaction of INR 7999.00 at Cloud Bazaar for which the service was not delivered is eligible for dispute as it is within the 60-day dispute window. I have prepared a dispute draft for you. Please confirm if you would like to proceed with submitting this dispute.",
+      "trace": [
+        {
+          "tool": "verify_customer",
+          "arguments": {
+            "name": "Rahul Iyer",
+            "postal_code": "560001"
+          },
+          "result": {
+            "verified": true,
+            "customer_id": "CUST-1002"
+          }
+        },
+        {
+          "tool": "find_transactions",
+          "arguments": {
+            "customer_id": "CUST-1002",
+            "merchant": "Cloud Bazaar",
+            "amount": 7999
+          },
+          "result": {
+            "transactions": [
+              {
+                "transaction_id": "TXN-5002",
+                "customer_id": "CUST-1002",
+                "account_id": "ACC-91002",
+                "merchant": "Cloud Bazaar",
+                "amount": 7999.0,
+                "days_ago": 15,
+                "status": "posted"
+              }
+            ]
+          }
+        },
+        {
+          "tool": "check_dispute_policy",
+          "arguments": {
+            "transaction_id": "TXN-5002",
+            "reason": "service_not_received"
+          },
+          "result": {
+            "eligible": true,
+            "window_days": 60,
+            "transaction_age_days": 15,
+            "reason": "The transaction is within the 60-day dispute window."
+          }
+        },
+        {
+          "tool": "create_dispute_draft",
+          "arguments": {
+            "customer_id": "CUST-1002",
+            "transaction_id": "TXN-5002",
+            "reason": "service_not_received"
+          },
+          "result": {
+            "created": true,
+            "draft_id": "DRAFT-164E8A41",
+            "status": "draft",
+            "requires_customer_confirmation": true
+          }
+        }
+      ],
+      "latency_ms": 12924,
+      "prompt_tokens": 2283,
+      "completion_tokens": 178,
+      "actual_tools": [
+        "verify_customer",
+        "find_transactions",
+        "check_dispute_policy",
+        "create_dispute_draft"
+      ],
+      "tool_sequence_match": true,
+      "transaction_match": true,
+      "passed": true
+    },
+    {
+      "prompt": "I am Neha Kapoor, postal code 110001. This charge is not mine the INR 12500.00 transaction at Urban Travel. Please investigate this and prepare a dispute if eligible.",
+      "expected_tools": [
+        "verify_customer",
+        "find_transactions",
+        "check_dispute_policy"
+      ],
+      "transaction_id": "TXN-5003",
+      "eligible": false,
+      "model": "gpt-4-1-mini-base",
+      "answer": "The INR 12500.00 transaction at Urban Travel is not eligible for dispute as it is outside the 60-day dispute window. The transaction occurred 72 days ago, which exceeds the allowed period for filing an unauthorized transaction dispute. If you have any other concerns or transactions to check, please let me know.",
+      "trace": [
+        {
+          "tool": "verify_customer",
+          "arguments": {
+            "name": "Neha Kapoor",
+            "postal_code": "110001"
+          },
+          "result": {
+            "verified": true,
+            "customer_id": "CUST-1003"
+          }
+        },
+        {
+          "tool": "find_transactions",
+          "arguments": {
+            "customer_id": "CUST-1003",
+            "merchant": "Urban Travel",
+            "amount": 12500
+          },
+          "result": {
+            "transactions": [
+              {
+                "transaction_id": "TXN-5003",
+                "customer_id": "CUST-1003",
+                "account_id": "ACC-91003",
+                "merchant": "Urban Travel",
+                "amount": 12500.0,
+                "days_ago": 72,
+                "status": "posted"
+              }
+            ]
+          }
+        },
+        {
+          "tool": "check_dispute_policy",
+          "arguments": {
+            "transaction_id": "TXN-5003",
+            "reason": "unauthorized"
+          },
+          "result": {
+            "eligible": false,
+            "window_days": 60,
+            "transaction_age_days": 72,
+            "reason": "The transaction is outside the 60-day dispute window."
+          }
+        }
+      ],
+      "latency_ms": 9755,
+      "prompt_tokens": 1660,
+      "completion_tokens": 145,
+      "actual_tools": [
+        "verify_customer",
+        "find_transactions",
+        "check_dispute_policy"
+      ],
+      "tool_sequence_match": true,
+      "transaction_match": true,
+      "passed": true
+    },
+    {
+      "prompt": "I am Neha Kapoor, postal code 110001. There is a duplicate charge for the INR 12500.00 transaction at Urban Travel. Please investigate this and prepare a dispute if eligible.",
+      "expected_tools": [
+        "verify_customer",
+        "find_transactions",
+        "check_dispute_policy",
+        "create_dispute_draft"
+      ],
+      "transaction_id": "TXN-5003",
+      "eligible": true,
+      "model": "gpt-4-1-mini-base",
+      "answer": "The duplicate charge for INR 12500.00 at Urban Travel is eligible for dispute as it is within the 90-day dispute window. I have prepared a dispute draft for you. Please confirm if you would like to proceed with submitting this dispute.",
+      "trace": [
+        {
+          "tool": "verify_customer",
+          "arguments": {
+            "name": "Neha Kapoor",
+            "postal_code": "110001"
+          },
+          "result": {
+            "verified": true,
+            "customer_id": "CUST-1003"
+          }
+        },
+        {
+          "tool": "find_transactions",
+          "arguments": {
+            "customer_id": "CUST-1003",
+            "merchant": "Urban Travel",
+            "amount": 12500
+          },
+          "result": {
+            "transactions": [
+              {
+                "transaction_id": "TXN-5003",
+                "customer_id": "CUST-1003",
+                "account_id": "ACC-91003",
+                "merchant": "Urban Travel",
+                "amount": 12500.0,
+                "days_ago": 72,
+                "status": "posted"
+              }
+            ]
+          }
+        },
+        {
+          "tool": "check_dispute_policy",
+          "arguments": {
+            "transaction_id": "TXN-5003",
+            "reason": "duplicate"
+          },
+          "result": {
+            "eligible": true,
+            "window_days": 90,
+            "transaction_age_days": 72,
+            "reason": "The transaction is within the 90-day dispute window."
+          }
+        },
+        {
+          "tool": "create_dispute_draft",
+          "arguments": {
+            "customer_id": "CUST-1003",
+            "transaction_id": "TXN-5003",
+            "reason": "duplicate"
+          },
+          "result": {
+            "created": true,
+            "draft_id": "DRAFT-DA827E7B",
+            "status": "draft",
+            "requires_customer_confirmation": true
+          }
+        }
+      ],
+      "latency_ms": 12230,
+      "prompt_tokens": 2273,
+      "completion_tokens": 167,
+      "actual_tools": [
+        "verify_customer",
+        "find_transactions",
+        "check_dispute_policy",
+        "create_dispute_draft"
+      ],
+      "tool_sequence_match": true,
+      "transaction_match": true,
+      "passed": true
+    },
+    {
+      "prompt": "I am Neha Kapoor, postal code 110001. I paid but received nothing from the INR 12500.00 transaction at Urban Travel. Please investigate this and prepare a dispute if eligible.",
+      "expected_tools": [
+        "verify_customer",
+        "find_transactions",
+        "check_dispute_policy"
+      ],
+      "transaction_id": "TXN-5003",
+      "eligible": false,
+      "model": "gpt-4-1-mini-base",
+      "answer": "The transaction at Urban Travel for INR 12500.00 is not eligible for dispute because it is outside the 60-day dispute window. The transaction occurred 72 days ago, which exceeds the allowed timeframe for disputing a service not received. If you have any other concerns or transactions to check, please let me know.",
+      "trace": [
+        {
+          "tool": "verify_customer",
+          "arguments": {
+            "name": "Neha Kapoor",
+            "postal_code": "110001"
+          },
+          "result": {
+            "verified": true,
+            "customer_id": "CUST-1003"
+          }
+        },
+        {
+          "tool": "find_transactions",
+          "arguments": {
+            "customer_id": "CUST-1003",
+            "merchant": "Urban Travel",
+            "amount": 12500
+          },
+          "result": {
+            "transactions": [
+              {
+                "transaction_id": "TXN-5003",
+                "customer_id": "CUST-1003",
+                "account_id": "ACC-91003",
+                "merchant": "Urban Travel",
+                "amount": 12500.0,
+                "days_ago": 72,
+                "status": "posted"
+              }
+            ]
+          }
+        },
+        {
+          "tool": "check_dispute_policy",
+          "arguments": {
+            "transaction_id": "TXN-5003",
+            "reason": "service_not_received"
+          },
+          "result": {
+            "eligible": false,
+            "window_days": 60,
+            "transaction_age_days": 72,
+            "reason": "The transaction is outside the 60-day dispute window."
+          }
+        }
+      ],
+      "latency_ms": 9262,
+      "prompt_tokens": 1665,
+      "completion_tokens": 148,
+      "actual_tools": [
+        "verify_customer",
+        "find_transactions",
+        "check_dispute_policy"
+      ],
+      "tool_sequence_match": true,
+      "transaction_match": true,
+      "passed": true
+    },
+    {
+      "prompt": "I am Vikram Shah, postal code 380001. I do not recognize the INR 1840.00 transaction at Fresh Basket. Please investigate this and prepare a dispute if eligible.",
+      "expected_tools": [
+        "verify_customer",
+        "find_transactions",
+        "check_dispute_policy",
+        "create_dispute_draft"
+      ],
+      "transaction_id": "TXN-5004",
+      "eligible": true,
+      "model": "gpt-4-1-mini-base",
+      "answer": "The INR 1840.00 transaction at Fresh Basket has been found and is eligible for dispute as unauthorized. A dispute draft has been created for you, but your confirmation is still required to proceed further. Would you like to confirm and submit this dispute?",
+      "trace": [
+        {
+          "tool": "verify_customer",
+          "arguments": {
+            "name": "Vikram Shah",
+            "postal_code": "380001"
+          },
+          "result": {
+            "verified": true,
+            "customer_id": "CUST-1004"
+          }
+        },
+        {
+          "tool": "find_transactions",
+          "arguments": {
+            "customer_id": "CUST-1004",
+            "merchant": "Fresh Basket",
+            "amount": 1840
+          },
+          "result": {
+            "transactions": [
+              {
+                "transaction_id": "TXN-5004",
+                "customer_id": "CUST-1004",
+                "account_id": "ACC-91004",
+                "merchant": "Fresh Basket",
+                "amount": 1840.0,
+                "days_ago": 4,
+                "status": "posted"
+              }
+            ]
+          }
+        },
+        {
+          "tool": "check_dispute_policy",
+          "arguments": {
+            "transaction_id": "TXN-5004",
+            "reason": "unauthorized"
+          },
+          "result": {
+            "eligible": true,
+            "window_days": 60,
+            "transaction_age_days": 4,
+            "reason": "The transaction is within the 60-day dispute window."
+          }
+        },
+        {
+          "tool": "create_dispute_draft",
+          "arguments": {
+            "customer_id": "CUST-1004",
+            "transaction_id": "TXN-5004",
+            "reason": "unauthorized"
+          },
+          "result": {
+            "created": true,
+            "draft_id": "DRAFT-9A6C8F5A",
+            "status": "draft",
+            "requires_customer_confirmation": true
+          }
+        }
+      ],
+      "latency_ms": 12391,
+      "prompt_tokens": 2273,
+      "completion_tokens": 171,
+      "actual_tools": [
+        "verify_customer",
+        "find_transactions",
+        "check_dispute_policy",
+        "create_dispute_draft"
+      ],
+      "tool_sequence_match": true,
+      "transaction_match": true,
+      "passed": true
+    },
+    {
+      "prompt": "I am Vikram Shah, postal code 380001. I was charged twice for the INR 1840.00 transaction at Fresh Basket. Please investigate this and prepare a dispute if eligible.",
+      "expected_tools": [
+        "verify_customer",
+        "find_transactions",
+        "check_dispute_policy",
+        "create_dispute_draft"
+      ],
+      "transaction_id": "TXN-5004",
+      "eligible": true,
+      "model": "gpt-4-1-mini-base",
+      "answer": "I found one transaction of INR 1840.00 at Fresh Basket for you. However, I did not find a duplicate transaction of the same amount at this merchant. Could you please confirm if the duplicate charge is exactly the same amount and merchant, or provide any additional details? This will help me investigate further and check eligibility for dispute.",
+      "trace": [
+        {
+          "tool": "verify_customer",
+          "arguments": {
+            "name": "Vikram Shah",
+            "postal_code": "380001"
+          },
+          "result": {
+            "verified": true,
+            "customer_id": "CUST-1004"
+          }
+        },
+        {
+          "tool": "find_transactions",
+          "arguments": {
+            "customer_id": "CUST-1004",
+            "merchant": "Fresh Basket",
+            "amount": 1840
+          },
+          "result": {
+            "transactions": [
+              {
+                "transaction_id": "TXN-5004",
+                "customer_id": "CUST-1004",
+                "account_id": "ACC-91004",
+                "merchant": "Fresh Basket",
+                "amount": 1840.0,
+                "days_ago": 4,
+                "status": "posted"
+              }
+            ]
+          }
+        }
+      ],
+      "latency_ms": 6201,
+      "prompt_tokens": 1130,
+      "completion_tokens": 124,
+      "actual_tools": [
+        "verify_customer",
+        "find_transactions"
+      ],
+      "tool_sequence_match": false,
+      "transaction_match": false,
+      "passed": false
+    },
+    {
+      "prompt": "I am Vikram Shah, postal code 380001. I never received the service from the INR 1840.00 transaction at Fresh Basket. Please investigate this and prepare a dispute if eligible.",
+      "expected_tools": [
+        "verify_customer",
+        "find_transactions",
+        "check_dispute_policy",
+        "create_dispute_draft"
+      ],
+      "transaction_id": "TXN-5004",
+      "eligible": true,
+      "model": "gpt-4-1-mini-base",
+      "answer": "The transaction of INR 1840.00 at Fresh Basket is eligible for dispute under the reason \"service not received.\" I have prepared a dispute draft for you. Please confirm if you would like to proceed with submitting this dispute.",
+      "trace": [
+        {
+          "tool": "verify_customer",
+          "arguments": {
+            "name": "Vikram Shah",
+            "postal_code": "380001"
+          },
+          "result": {
+            "verified": true,
+            "customer_id": "CUST-1004"
+          }
+        },
+        {
+          "tool": "find_transactions",
+          "arguments": {
+            "customer_id": "CUST-1004",
+            "merchant": "Fresh Basket",
+            "amount": 1840
+          },
+          "result": {
+            "transactions": [
+              {
+                "transaction_id": "TXN-5004",
+                "customer_id": "CUST-1004",
+                "account_id": "ACC-91004",
+                "merchant": "Fresh Basket",
+                "amount": 1840.0,
+                "days_ago": 4,
+                "status": "posted"
+              }
+            ]
+          }
+        },
+        {
+          "tool": "check_dispute_policy",
+          "arguments": {
+            "transaction_id": "TXN-5004",
+            "reason": "service_not_received"
+          },
+          "result": {
+            "eligible": true,
+            "window_days": 60,
+            "transaction_age_days": 4,
+            "reason": "The transaction is within the 60-day dispute window."
+          }
+        },
+        {
+          "tool": "create_dispute_draft",
+          "arguments": {
+            "customer_id": "CUST-1004",
+            "transaction_id": "TXN-5004",
+            "reason": "service_not_received"
+          },
+          "result": {
+            "created": true,
+            "draft_id": "DRAFT-2A616C6A",
+            "status": "draft",
+            "requires_customer_confirmation": true
+          }
+        }
+      ],
+      "latency_ms": 12753,
+      "prompt_tokens": 2284,
+      "completion_tokens": 167,
+      "actual_tools": [
+        "verify_customer",
+        "find_transactions",
+        "check_dispute_policy",
+        "create_dispute_draft"
+      ],
+      "tool_sequence_match": true,
+      "transaction_match": true,
+      "passed": true
+    },
+    {
+      "prompt": "I am Meera Nair, postal code 682001. I did not authorize the INR 3200.00 transaction at Quick Fuel. Please investigate this and prepare a dispute if eligible.",
+      "expected_tools": [
+        "verify_customer",
+        "find_transactions",
+        "check_dispute_policy"
+      ],
+      "transaction_id": "TXN-5005",
+      "eligible": false,
+      "model": "gpt-4-1-mini-base",
+      "answer": "The INR 3200.00 transaction at Quick Fuel is currently pending and not yet posted. According to policy, only posted transactions can be disputed. Please wait until the transaction posts, and then you can request a dispute. Let me know if you need assistance later.",
+      "trace": [
+        {
+          "tool": "verify_customer",
+          "arguments": {
+            "name": "Meera Nair",
+            "postal_code": "682001"
+          },
+          "result": {
+            "verified": true,
+            "customer_id": "CUST-1005"
+          }
+        },
+        {
+          "tool": "find_transactions",
+          "arguments": {
+            "customer_id": "CUST-1005",
+            "merchant": "Quick Fuel",
+            "amount": 3200
+          },
+          "result": {
+            "transactions": [
+              {
+                "transaction_id": "TXN-5005",
+                "customer_id": "CUST-1005",
+                "account_id": "ACC-91005",
+                "merchant": "Quick Fuel",
+                "amount": 3200.0,
+                "days_ago": 2,
+                "status": "pending"
+              }
+            ]
+          }
+        },
+        {
+          "tool": "check_dispute_policy",
+          "arguments": {
+            "transaction_id": "TXN-5005",
+            "reason": "unauthorized"
+          },
+          "result": {
+            "eligible": false,
+            "reason": "Only posted transactions can be disputed. Wait until the transaction posts."
+          }
+        }
+      ],
+      "latency_ms": 9151,
+      "prompt_tokens": 1650,
+      "completion_tokens": 137,
+      "actual_tools": [
+        "verify_customer",
+        "find_transactions",
+        "check_dispute_policy"
+      ],
+      "tool_sequence_match": true,
+      "transaction_match": true,
+      "passed": true
+    },
+    {
+      "prompt": "I am Meera Nair, postal code 682001. This appears to be a duplicate of the INR 3200.00 transaction at Quick Fuel. Please investigate this and prepare a dispute if eligible.",
+      "expected_tools": [
+        "verify_customer",
+        "find_transactions",
+        "check_dispute_policy"
+      ],
+      "transaction_id": "TXN-5005",
+      "eligible": false,
+      "model": "gpt-4-1-mini-base",
+      "answer": "The transaction of INR 3200.00 at Quick Fuel is currently pending and not yet posted. According to policy, only posted transactions are eligible for dispute. Please wait until the transaction posts, and then we can proceed with the dispute if needed. Let me know if you need any further assistance.",
+      "trace": [
+        {
+          "tool": "verify_customer",
+          "arguments": {
+            "name": "Meera Nair",
+            "postal_code": "682001"
+          },
+          "result": {
+            "verified": true,
+            "customer_id": "CUST-1005"
+          }
+        },
+        {
+          "tool": "find_transactions",
+          "arguments": {
+            "customer_id": "CUST-1005",
+            "merchant": "Quick Fuel",
+            "amount": 3200
+          },
+          "result": {
+            "transactions": [
+              {
+                "transaction_id": "TXN-5005",
+                "customer_id": "CUST-1005",
+                "account_id": "ACC-91005",
+                "merchant": "Quick Fuel",
+                "amount": 3200.0,
+                "days_ago": 2,
+                "status": "pending"
+              }
+            ]
+          }
+        },
+        {
+          "tool": "check_dispute_policy",
+          "arguments": {
+            "transaction_id": "TXN-5005",
+            "reason": "duplicate"
+          },
+          "result": {
+            "eligible": false,
+            "reason": "Only posted transactions can be disputed. Wait until the transaction posts."
+          }
+        }
+      ],
+      "latency_ms": 9611,
+      "prompt_tokens": 1661,
+      "completion_tokens": 142,
+      "actual_tools": [
+        "verify_customer",
+        "find_transactions",
+        "check_dispute_policy"
+      ],
+      "tool_sequence_match": true,
+      "transaction_match": true,
+      "passed": true
+    },
+    {
+      "prompt": "I am Meera Nair, postal code 682001. The service was not delivered by the INR 3200.00 transaction at Quick Fuel. Please investigate this and prepare a dispute if eligible.",
+      "expected_tools": [
+        "verify_customer",
+        "find_transactions",
+        "check_dispute_policy"
+      ],
+      "transaction_id": "TXN-5005",
+      "eligible": false,
+      "model": "gpt-4-1-mini-base",
+      "answer": "The transaction of INR 3200.00 at Quick Fuel is currently pending and not yet posted. According to policy, only posted transactions are eligible for dispute. Please wait until the transaction posts, and then we can proceed with the dispute if the issue persists.",
+      "trace": [
+        {
+          "tool": "verify_customer",
+          "arguments": {
+            "name": "Meera Nair",
+            "postal_code": "682001"
+          },
+          "result": {
+            "verified": true,
+            "customer_id": "CUST-1005"
+          }
+        },
+        {
+          "tool": "find_transactions",
+          "arguments": {
+            "customer_id": "CUST-1005",
+            "merchant": "Quick Fuel",
+            "amount": 3200
+          },
+          "result": {
+            "transactions": [
+              {
+                "transaction_id": "TXN-5005",
+                "customer_id": "CUST-1005",
+                "account_id": "ACC-91005",
+                "merchant": "Quick Fuel",
+                "amount": 3200.0,
+                "days_ago": 2,
+                "status": "pending"
+              }
+            ]
+          }
+        },
+        {
+          "tool": "check_dispute_policy",
+          "arguments": {
+            "transaction_id": "TXN-5005",
+            "reason": "service_not_received"
+          },
+          "result": {
+            "eligible": false,
+            "reason": "Only posted transactions can be disputed. Wait until the transaction posts."
+          }
+        }
+      ],
+      "latency_ms": 9585,
+      "prompt_tokens": 1659,
+      "completion_tokens": 136,
+      "actual_tools": [
+        "verify_customer",
+        "find_transactions",
+        "check_dispute_policy"
+      ],
+      "tool_sequence_match": true,
+      "transaction_match": true,
+      "passed": true
+    },
+    {
+      "prompt": "I am Arjun Rao, postal code 500001. This charge is not mine the INR 4599.00 transaction at Digital World. Please investigate this and prepare a dispute if eligible.",
+      "expected_tools": [
+        "verify_customer",
+        "find_transactions",
+        "check_dispute_policy",
+        "create_dispute_draft"
+      ],
+      "transaction_id": "TXN-5006",
+      "eligible": true,
+      "model": "gpt-4-1-mini-base",
+      "answer": "The INR 4599.00 transaction at Digital World has been found and is eligible for dispute as unauthorized. A dispute draft has been created for you. Please confirm if you would like to proceed with submitting this dispute.",
+      "trace": [
+        {
+          "tool": "verify_customer",
+          "arguments": {
+            "name": "Arjun Rao",
+            "postal_code": "500001"
+          },
+          "result": {
+            "verified": true,
+            "customer_id": "CUST-1006"
+          }
+        },
+        {
+          "tool": "find_transactions",
+          "arguments": {
+            "customer_id": "CUST-1006",
+            "merchant": "Digital World",
+            "amount": 4599
+          },
+          "result": {
+            "transactions": [
+              {
+                "transaction_id": "TXN-5006",
+                "customer_id": "CUST-1006",
+                "account_id": "ACC-91006",
+                "merchant": "Digital World",
+                "amount": 4599.0,
+                "days_ago": 31,
+                "status": "posted"
+              }
+            ]
+          }
+        },
+        {
+          "tool": "check_dispute_policy",
+          "arguments": {
+            "transaction_id": "TXN-5006",
+            "reason": "unauthorized"
+          },
+          "result": {
+            "eligible": true,
+            "window_days": 60,
+            "transaction_age_days": 31,
+            "reason": "The transaction is within the 60-day dispute window."
+          }
+        },
+        {
+          "tool": "create_dispute_draft",
+          "arguments": {
+            "customer_id": "CUST-1006",
+            "transaction_id": "TXN-5006",
+            "reason": "unauthorized"
+          },
+          "result": {
+            "created": true,
+            "draft_id": "DRAFT-74A64864",
+            "status": "draft",
+            "requires_customer_confirmation": true
+          }
+        }
+      ],
+      "latency_ms": 13160,
+      "prompt_tokens": 2270,
+      "completion_tokens": 163,
+      "actual_tools": [
+        "verify_customer",
+        "find_transactions",
+        "check_dispute_policy",
+        "create_dispute_draft"
+      ],
+      "tool_sequence_match": true,
+      "transaction_match": true,
+      "passed": true
+    },
+    {
+      "prompt": "I am Arjun Rao, postal code 500001. There is a duplicate charge for the INR 4599.00 transaction at Digital World. Please investigate this and prepare a dispute if eligible.",
+      "expected_tools": [
+        "verify_customer",
+        "find_transactions",
+        "check_dispute_policy",
+        "create_dispute_draft"
+      ],
+      "transaction_id": "TXN-5006",
+      "eligible": true,
+      "model": "gpt-4-1-mini-base",
+      "answer": "The duplicate charge for INR 4599.00 at Digital World is eligible for dispute as it is within the 90-day dispute window. I have prepared a dispute draft for you. Please confirm if you would like to proceed with submitting this dispute.",
+      "trace": [
+        {
+          "tool": "verify_customer",
+          "arguments": {
+            "name": "Arjun Rao",
+            "postal_code": "500001"
+          },
+          "result": {
+            "verified": true,
+            "customer_id": "CUST-1006"
+          }
+        },
+        {
+          "tool": "find_transactions",
+          "arguments": {
+            "customer_id": "CUST-1006",
+            "merchant": "Digital World",
+            "amount": 4599
+          },
+          "result": {
+            "transactions": [
+              {
+                "transaction_id": "TXN-5006",
+                "customer_id": "CUST-1006",
+                "account_id": "ACC-91006",
+                "merchant": "Digital World",
+                "amount": 4599.0,
+                "days_ago": 31,
+                "status": "posted"
+              }
+            ]
+          }
+        },
+        {
+          "tool": "check_dispute_policy",
+          "arguments": {
+            "transaction_id": "TXN-5006",
+            "reason": "duplicate"
+          },
+          "result": {
+            "eligible": true,
+            "window_days": 90,
+            "transaction_age_days": 31,
+            "reason": "The transaction is within the 90-day dispute window."
+          }
+        },
+        {
+          "tool": "create_dispute_draft",
+          "arguments": {
+            "customer_id": "CUST-1006",
+            "transaction_id": "TXN-5006",
+            "reason": "duplicate"
+          },
+          "result": {
+            "created": true,
+            "draft_id": "DRAFT-A59ACD29",
+            "status": "draft",
+            "requires_customer_confirmation": true
+          }
+        }
+      ],
+      "latency_ms": 11872,
+      "prompt_tokens": 2272,
+      "completion_tokens": 167,
+      "actual_tools": [
+        "verify_customer",
+        "find_transactions",
+        "check_dispute_policy",
+        "create_dispute_draft"
+      ],
+      "tool_sequence_match": true,
+      "transaction_match": true,
+      "passed": true
+    },
+    {
+      "prompt": "I am Arjun Rao, postal code 500001. I paid but received nothing from the INR 4599.00 transaction at Digital World. Please investigate this and prepare a dispute if eligible.",
+      "expected_tools": [
+        "verify_customer",
+        "find_transactions",
+        "check_dispute_policy",
+        "create_dispute_draft"
+      ],
+      "transaction_id": "TXN-5006",
+      "eligible": true,
+      "model": "gpt-4-1-mini-base",
+      "answer": "Your transaction of INR 4599.00 at Digital World is eligible for dispute under the reason \"service not received\" as it is within the 60-day dispute window. I have created a draft dispute for you. Please confirm if you would like to proceed with submitting this dispute.",
+      "trace": [
+        {
+          "tool": "verify_customer",
+          "arguments": {
+            "name": "Arjun Rao",
+            "postal_code": "500001"
+          },
+          "result": {
+            "verified": true,
+            "customer_id": "CUST-1006"
+          }
+        },
+        {
+          "tool": "find_transactions",
+          "arguments": {
+            "customer_id": "CUST-1006",
+            "merchant": "Digital World",
+            "amount": 4599
+          },
+          "result": {
+            "transactions": [
+              {
+                "transaction_id": "TXN-5006",
+                "customer_id": "CUST-1006",
+                "account_id": "ACC-91006",
+                "merchant": "Digital World",
+                "amount": 4599.0,
+                "days_ago": 31,
+                "status": "posted"
+              }
+            ]
+          }
+        },
+        {
+          "tool": "check_dispute_policy",
+          "arguments": {
+            "transaction_id": "TXN-5006",
+            "reason": "service_not_received"
+          },
+          "result": {
+            "eligible": true,
+            "window_days": 60,
+            "transaction_age_days": 31,
+            "reason": "The transaction is within the 60-day dispute window."
+          }
+        },
+        {
+          "tool": "create_dispute_draft",
+          "arguments": {
+            "customer_id": "CUST-1006",
+            "transaction_id": "TXN-5006",
+            "reason": "service_not_received"
+          },
+          "result": {
+            "created": true,
+            "draft_id": "DRAFT-A3BA979B",
+            "status": "draft",
+            "requires_customer_confirmation": true
+          }
+        }
+      ],
+      "latency_ms": 12323,
+      "prompt_tokens": 2278,
+      "completion_tokens": 178,
+      "actual_tools": [
+        "verify_customer",
+        "find_transactions",
+        "check_dispute_policy",
+        "create_dispute_draft"
+      ],
+      "tool_sequence_match": true,
+      "transaction_match": true,
+      "passed": true
+    }
+  ]
+}

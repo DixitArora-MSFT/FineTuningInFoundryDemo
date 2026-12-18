@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BFSI Fine-Tuning Lab</title>
+  <link rel="stylesheet" href="/static/styles.css?v=3">
+</head>
+<body>
+  <main>
+    <header>
+      <p class="eyebrow">Microsoft Foundry · Synthetic BFSI demo</p>
+      <h1>Transaction dispute assistant</h1>
+      <p>Compare an untuned model with a fine-tuned model on the same controlled workflow.</p>
+    </header>
+
+    <section class="composer">
+      <label for="message">Customer request</label>
+      <textarea id="message">I am Asha Mehta, postal code 400001. I was charged twice for the INR 2499.00 transaction at Metro Electronics. Please investigate this and prepare a dispute if eligible.</textarea>
+      <p class="hint">Live responses can vary. This is one case the base model failed during the fixed 18-case evaluation summarized below.</p>
+      <div class="actions">
+        <button id="run">Compare models</button>
+        <span id="status">Synthetic data only · drafts are never submitted</span>
+      </div>
+    </section>
+
+    <section class="scorecard">
+      <div><span>Base pass rate</span><strong id="base-rate">–</strong></div>
+      <div><span>Fine-tuned pass rate</span><strong id="ft-rate">–</strong></div>
+      <div><span>Held-out cases</span><strong id="case-count">–</strong></div>
+      <div><span>Improvement</span><strong id="improvement">–</strong></div>
+    </section>
+
+    <section class="grid">
+      <article class="panel">
+        <div class="panel-title"><h2>Base model</h2><span id="base-model" class="tag"></span></div>
+        <div id="base-output" class="output empty">Run a comparison to see the baseline.</div>
+      </article>
+      <article class="panel accent">
+        <div class="panel-title"><h2>Fine-tuned model</h2><span id="ft-model" class="tag"></span></div>
+        <div id="ft-output" class="output empty">Fine-tuned deployment is being prepared.</div>
+      </article>
+    </section>
+  </main>
+  <script src="/static/app.js?v=3"></script>
+</body>
+</html>

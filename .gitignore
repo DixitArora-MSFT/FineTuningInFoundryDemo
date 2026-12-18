@@ -1,0 +1,12 @@
+.azure
+.env*
+!.env.example
+*.egg-info/
+__pycache__/
+*.pyc
+azd-ai-*.log
+data/
+data-v2/
+artifacts/fine_tune_job*.json
+artifacts/fine_tune_status*.json
+artifacts/fine_tuned_deployment*.json
